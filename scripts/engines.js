@@ -501,10 +501,10 @@ window.GVDM = window.GVDM || {};
       const lUp = lw.y < ls.y - 0.1;
       const rUp = rw.y < rs.y - 0.1;
       const spread = Math.abs(lw.x - rw.x) > Math.abs(ls.x - rs.x) * 1.9;
-      if (lUp && rUp) return 0; // A: both up
-      if (rUp && !lUp) return 1; // B: mirrored left up
-      if (lUp && !rUp) return 2; // C: mirrored right up
-      if (spread && !lUp && !rUp) return 3; // D: T-pose
+      if (lUp && rUp) return 0; // A: cả 2 tay giơ cao
+      if (lUp && !rUp) return 1; // B: giơ tay bên trái màn hình (khớp hình B)
+      if (rUp && !lUp) return 2; // C: giơ tay bên phải màn hình (khớp hình C)
+      if (spread && !lUp && !rUp) return 3; // D: dang ngang 2 tay
       return -1;
     }
 
