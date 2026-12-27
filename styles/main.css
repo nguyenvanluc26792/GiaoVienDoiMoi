@@ -387,121 +387,203 @@ body {
   position: relative;
 }
 
-/* Thể dục ABC & Quiz Nghiêng Đầu (3-column Camera Pose layout) */
-.gv-pose-stage {
+/* Thể dục ABC & Quiz Nghiêng Đầu (chuẩn giaoviendoimoi.com/pose-quiz) */
+.gv-pose-page {
+  position: relative;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid #bae6fd;
-  background: #f8fafc;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
 }
-.gv-pose-banner {
-  background: linear-gradient(180deg, #6ecbf5 0%, #bae6fd 100%);
+.gv-pose-topbar {
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.16);
+}
+.gv-pose-topbar__title {
+  flex: 1;
+  font-size: 15px;
+}
+.gv-pose-chip {
+  background: rgba(255, 255, 255, 0.22);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.gv-pose-main {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gv-pose-qbox {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
   padding: 24px 20px;
   text-align: center;
-  min-height: 130px;
+  min-height: 132px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
 }
-.gv-pose-banner h3 {
-  margin: 0;
-  font-size: 26px;
-  color: #152960;
+.gv-pose-qtext {
+  font-size: 30px;
+  font-weight: 800;
+  color: #1a1035;
+  line-height: 1.3;
 }
 .gv-pose-pill {
-  background: rgba(255, 255, 255, 0.9);
+  background: #f1f5f9;
+  color: #1e293b;
   padding: 5px 16px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  min-height: 30px;
+  min-height: 28px;
   display: inline-flex;
   align-items: center;
 }
 .gv-pose-arena {
   display: grid;
-  grid-template-columns: 1fr 260px 1fr;
-  background: #152960;
+  grid-template-columns: 1fr 290px 1fr;
+  gap: 10px;
+  min-height: 280px;
 }
 .gv-pose-col {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .gv-pose-card {
   position: relative;
+  flex: 1;
+  min-height: 134px;
   border: 0;
-  padding: 12px 16px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  text-align: left;
-  cursor: pointer;
-  min-height: 102px;
-}
-.gv-pose-card--a { background: #00e676; }
-.gv-pose-card--b { background: #ff6d00; }
-.gv-pose-card--c { background: #ffff00; }
-.gv-pose-card--d { background: #00d4e6; }
-.gv-pose-card.is-correct { outline: 4px solid #16a34a; outline-offset: -4px; }
-.gv-pose-card.is-wrong { opacity: 0.55; }
-.gv-pose-letter {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #fff;
-  font-weight: 800;
-  font-size: 12px;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease;
 }
+.gv-pose-card:hover { transform: translateY(-2px); }
+.gv-pose-card--blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+.gv-pose-card--red { background: linear-gradient(135deg, #dc2626, #ef4444); }
+.gv-pose-card--green { background: linear-gradient(135deg, #16a34a, #22c55e); }
+.gv-pose-card--amber { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+.gv-pose-card.is-correct { outline: 4px solid #fde047; outline-offset: -4px; }
+.gv-pose-card.is-wrong { opacity: 0.5; }
+.gv-pose-char {
+  position: absolute;
+  bottom: 4%;
+  height: 88%;
+  width: 96px;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+}
+.gv-pose-card.is-left .gv-pose-char { left: 6px; }
+.gv-pose-card.is-right .gv-pose-char { right: 6px; }
+.gv-pose-card.is-left .gv-pose-ans { padding-left: 90px; padding-right: 14px; }
+.gv-pose-card.is-right .gv-pose-ans { padding-right: 90px; padding-left: 14px; }
 .gv-pose-ans {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
-  color: #0f172a;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  z-index: 1;
 }
 .gv-pose-bar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 5px;
-  background: rgba(0, 0, 0, 0.16);
+  height: 7px;
+  background: rgba(0, 0, 0, 0.22);
 }
 .gv-pose-fill {
   height: 100%;
-  background: #152960;
+  background: #fde047;
   transition: width 0.08s linear;
 }
 .gv-pose-cam {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px;
-  gap: 6px;
-  color: #cbd5e1;
 }
 #gv-pose-canvas {
   width: 100%;
-  height: 184px;
+  height: 100%;
+  min-height: 260px;
   object-fit: cover;
-  border-radius: 10px;
-  background: #0f172a;
 }
-.gv-pose-foot {
-  background: #fff;
-  padding: 10px 16px;
+.gv-pose-cam-status {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  font-size: 11.5px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+/* Start Overlay matching gs-overlay */
+.gv-gs-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
   display: flex;
-  justify-content: space-between;
-  font-weight: 700;
-  font-size: 13.5px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 15;
 }
+.gv-gs-card {
+  background: #fff;
+  color: #1e293b;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.gv-gs-icon { font-size: 42px; margin-bottom: 6px; }
+.gv-gs-card h3 { margin: 0; font-size: 22px; color: #1a1035; }
+.gv-gs-sub { margin: 4px 0 14px; color: #64748b; font-size: 14px; }
+.gv-gs-rules {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: left;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.gv-gs-rules-title { font-weight: 800; color: #667eea; text-transform: uppercase; font-size: 12px; }
+.gv-gs-start { width: 100%; padding: 12px; font-size: 16px; background: linear-gradient(135deg, #667eea, #764ba2); }
 @media (max-width: 820px) {
   .gv-pose-arena { grid-template-columns: 1fr; }
+  .gv-pose-qtext { font-size: 22px; }
 }
